@@ -1,59 +1,72 @@
 # BookNetwork
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.2.
+BookNetwork é uma rede social de livros: catálogo de livros, empréstimo/compartilhamento entre
+usuários e avaliação de leituras. O frontend é construído em Angular; hoje os dados são mockados
+(sem backend), com integração a uma API real planejada para uma fase futura.
 
-## Development server
+## Stack
 
-To start a local development server, run:
+- **Angular 22** — standalone components (sem `NgModule`), zoneless (detecção de mudanças via
+  Signals, sem `zone.js`).
+- **TypeScript**
+- **Bootstrap 5** + Font Awesome — UI.
+- **Vitest** — testes unitários.
 
-```bash
-ng serve
-```
+## Funcionalidades
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- [x] Listagem de livros.
+- [ ] Cadastro e edição de livros (Reactive Forms).
+- [ ] Empréstimo/compartilhamento de livros entre usuários.
+- [ ] Avaliação de livros.
+- [ ] Integração com backend real (API HTTP).
 
-## Code scaffolding
+## Pré-requisitos
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Node.js (compatível com Angular 22).
+- npm.
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Instalação
 
 ```bash
-ng build
+npm install
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Como rodar em desenvolvimento
 
 ```bash
-ng test
+npm start
 ```
 
-## Running end-to-end tests
+Abra `http://localhost:4200/` no navegador. A aplicação recarrega automaticamente ao salvar
+alterações nos arquivos-fonte.
 
-For end-to-end (e2e) testing, run:
+## Build de produção
 
 ```bash
-ng e2e
+npm run build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Os artefatos de build vão para a pasta `dist/`.
 
-## Additional Resources
+## Testes
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Testes unitários
+
+Rodados com [Vitest](https://vitest.dev/):
+
+```bash
+npm test
+```
+
+### Testes end-to-end
+
+Ainda não configurados neste projeto.
+
+## Estrutura do projeto
+
+```
+src/app/
+  book.ts            # modelo (interface) Book
+  book-service.ts     # BookService — fonte dos dados de livros
+  book-list/           # componente de listagem de livros
+```
