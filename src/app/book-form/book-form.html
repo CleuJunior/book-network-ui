@@ -1,0 +1,25 @@
+<form [formGroup]="form" (ngSubmit)="save()">
+  <div>
+    <label for="title">Title</label>
+    <input id="title" type="text" formControlName="title" />
+  </div>
+
+  <div>
+    <label for="author">Author</label>
+    <input id="author" type="text" formControlName="author" />
+  </div>
+
+  <div>
+    <label for="publicationYear">Publication year</label>
+    <input id="publicationYear" type="number" formControlName="publicationYear" />
+  </div>
+
+  <div>
+    <label for="available">
+      <input id="available" type="checkbox" formControlName="available" />
+      Available
+    </label>
+  </div>
+
+  <button type="submit" [disabled]="form.invalid">Save</button>
+</form>

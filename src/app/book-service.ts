@@ -81,4 +81,22 @@ export class BookService {
   getBooks(): Book[] {
     return this.books;
   }
+
+  getBookById(id: number): Book | undefined {
+    return this.books.find((b) => b.id === id);
+  }
+
+  addBook(book: Omit<Book, 'id'>): void {
+    const nextId = Math.max(...this.books.map((b) => b.id), 0) + 1;
+    this.books.push(
+      new Book(nextId, book.title, book.author, book.publicationYear, book.available),
+    );
+  }
+
+  updateBook(updated: Book): void {
+    const index = this.books.findIndex((book) => book.id === updated.id);
+    if (index !== -1) {
+      this.books[index] = updated;
+    }
+  }
 }
